@@ -4,6 +4,8 @@ Buildfarm is cross-platform has been heavily tested with bazel as a client.
 
 This documentation is a comprehensive description of the architecture, features, functionality, and operation, as well as a guide to a smoothly installing and running the software. Familiarity with the Remote Execution API is expected, and references to it will be provided as needed.
 
+The configuration files are written in Protobuf's textual format.
+
 ## [[Quick Start]]
 ## [[Architecture]]
 ## [[General Features]]
