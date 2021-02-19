@@ -21,7 +21,8 @@ This will ensure the expected behavior for the paradigm in which all work is put
 The matching algorithm is performed by the operation queue when the caller is requesting to push or pop elements.  
 The matching algorithm is designed to find the appropriate queue to perform these actions on.
 On the scheduler side, the action's platform properties are used for matching.
-On the worker side, the `dequeue_match_settings` are used for matching.
+On the worker side, the `dequeue_match_settings` are used.
+![Operation Queue Matching](images/Operation-Queue-Matching1.png)  
 
 ### Server Example
 
