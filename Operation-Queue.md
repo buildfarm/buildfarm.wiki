@@ -3,6 +3,9 @@ This section discusses the purpose and design of the Operation queue.  It also d
 
 Some time after an Action execute request occurs, the longrunning operation it corresponds to will enter the QUEUED state, and will receive an update to that effect on the operation response stream. An operation in the QUEUED state is present in an Operation Queue, which holds the operations in sequence until a worker is available to execute it.
 
+Schedulers put operations on the queue.  Workers take them off.
+<PIC>
+
 ## Working with different platform requirements 
 Some operations' Actions may have specific platform requirements in order to execute.
 Likewise, specific workers may only want to take on work that they deem eligible.
