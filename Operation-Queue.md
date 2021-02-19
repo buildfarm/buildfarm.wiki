@@ -1,5 +1,5 @@
 # Operation Queue
-This section discusses the purpose of the Shard's platform-aware operation queue, and how it can be customized depending on the type of operations you wish to support and efficiently distribute among workers.
+This section discusses the purpose and design of the Operation queue.  It also discusses how it can be customized depending on the type of operations you wish to support and efficiently distribute among workers.
 
 Some time after an Action execute request occurs, the longrunning operation it corresponds to will enter the QUEUED state, and will receive an update to that effect on the operation response stream. An operation in the QUEUED state is present in an Operation Queue, which holds the operations in sequence until a worker is available to execute it.
 
