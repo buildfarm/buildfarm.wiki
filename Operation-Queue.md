@@ -24,6 +24,22 @@ On the scheduler side, the action's platform properties are used for matching.
 On the worker side, the `dequeue_match_settings` are used.
 ![Operation Queue Matching](images/Operation-Queue-Matching1.png)  
 
+This is how the matching algorithm works:
+Each provision queue is checked in the order that it is configured.
+The first provision queue that is deemed eligible is chosen and used.  
+When deciding if an action is eligible for the provision queue, each platform property is checked individually.  
+By default, there must be a perfect match on each key/value.
+Wildcards ("*") can be used to avoid the need of a perfect match.  
+Additionally, if the action contains any platform properties is not mentioned by the provision queue, it will be deemed ineligible.  
+setting `allow_unmatched: true` can be used to allow a superset of action properties as long as a subset matches the provision queue.  
+If no provision queues can be matched, the operation queue will provide an analysis on why none of the queues were eligible.
+
+When taking elements off of the operation queue, the matching algorithm behaves a similar way.  
+The worker's `DequeueMatchSettings` also have an `allow_unmatched` property.  
+Workers also have the ability to reject an operation after matching with a provision queue and dequeuing a value.
+To avoid any of these rejections by the worker, you can use `accept_everything: true`.
+
+
 ### Server Example
 
 In this example the scheduler declares a GPU queue and CPU queue:
