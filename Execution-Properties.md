@@ -1,5 +1,5 @@
 This page contains all of the [execution properties](https://docs.bazel.build/versions/master/be/common-definitions.html#common.exec_properties) supported by Buildfarm.  
-Users can also customize buildfarm to understand additional properties that are not listed here.
+Users can also customize buildfarm to understand additional properties that are not listed here (This is often done when configuring the [Operation Queue](https://github.com/bazelbuild/bazel-buildfarm/wiki/Operation-Queue)).
 
 
 ## Core Selection:  
