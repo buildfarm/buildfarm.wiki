@@ -33,10 +33,10 @@ bazel test \
 ```
 
 ### Capturing debug information (after execution)  
-TBD
+TODO
 
 ### Addressing timeouts
-TBD
+TODO
 
 ### Finding Operations
 All buildfarm operations can be found using the following query:  
