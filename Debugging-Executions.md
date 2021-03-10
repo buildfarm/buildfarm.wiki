@@ -16,7 +16,7 @@ bazel test --remote_default_exec_properties='debug-before-execution=true'  \
 //<TARGET>
 ```
 
-Assuming the action is properly queued and reaches the executor, the executor will deliberately fail the action and send you debug information via through the action's stderr.  
+Assuming the action is properly queued and reaches the executor, the executor will deliberately fail the action and send you debug information via json through the action's stderr.  
 You can view this debug information by reading the failure log:  
 ```
 cat source/bazel-out/k8-fastbuild/testlogs/<TARGET>/test.log   
