@@ -7,10 +7,17 @@ Build actions and unit tests often behave differently across environments.  This
 
 ### Capturing debug information.  
 There are execution properties available to help you capture debug information dynamically when performing executions.  
+To capture initial information about an execution, you can use the following:  
 ```
 bazel test --remote_default_exec_properties='debug-before-execution=true'  \
 --remote_executor=grpc://127.0.0.1:8980 \
 --noremote_accept_cached  \
 --nocache_test_results 
 //<TARGET>
+```
+
+Assuming the action is properly queued and reaches the executor, the executor will deliberately fail the action and send you debug information through the action's stderr.  
+You can view this information by reading the failure log:  
+```
+cat source/bazel-out/k8-fastbuild/testlogs/<TARGET>/test.log   
 ```
