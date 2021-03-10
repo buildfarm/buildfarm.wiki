@@ -1,6 +1,6 @@
 # Debugging Executions
 
-This tutorial will guide you in debugging executions that are run on buildfarm.  
+This tutorial is intended to guide you in debugging executions that are run on buildfarm.  
 
 Often times, build actions and unit tests behave differently across environments.  
 This can make it difficult to understand and debug action behavior while running remotely.  
