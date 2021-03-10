@@ -6,3 +6,11 @@ This tutorial is intended to guide you in debugging executions that are run on b
 Build actions and unit tests often behave differently across environments.  This makes it difficult to understand and debug remote action behavior.  The execution environment of buildfarm may seem like an inaccessible black-box to the client.  The problem is further complicated by the fact that buildfarm's executor may not be using the same tools locally as the build system (such as bazel's sandbox or process-wrapper).  In buildfarm, these tools are chosen based on the configuration of execution wrappers, and custom execution wrappers exist as well.  Buildfarm may also virtualize hardware and apply restrictions on resources such as cpu, memory, and network.  Additionally, buildfarm actions do not always run on the same machine. Actions in buildfarm are directed to particular eligible workers based on their platform properties.  Despite the platform properties of the worker chosen, the action may run inside a docker container which also effects the execution environment.
 
 ### Capturing debug information.  
+There are execution properties available to help you capture debug information dynamically when performing executions.  
+```
+bazel test --remote_default_exec_properties='debug-before-execution=true'  \
+--remote_executor=grpc://127.0.0.1:8980 \
+--noremote_accept_cached  \
+--nocache_test_results 
+//<TARGET>
+```
