@@ -8,7 +8,9 @@ Use `[build] --experimental_remote_grpc_log=<filename>` to produce a binary log 
 
 ## Dumping the log
 
-Use github.com/bazelbuild/tools_remote. Build it with `bazel build :remote_client`. Since we're going to point to a local file, it might be easiest to use the `bazel-bin/remote_client` executable to perform a text dump of the previously generated bazel log file.
+Use [tools_remote](https://github.com/bazelbuild/tools_remote). Build the remote_client in it with `bazel build :remote_client`. Since we're going to point to a local file, it might be easiest to use the `bazel-bin/remote_client` executable to perform a text dump of the previously generated bazel log file:
+
+`$ bazel-bin/remote_client --grpc_log=<filename> printlog`
 
 Warning: the original log file may be *big*, and the corresponding text output may be similarly *big*. This text output is invaluable, however, when trying to associate or distinguish the activities of a single build, and we strongly recommend that users report bugs with these logs attached, in either form.
 
