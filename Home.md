@@ -11,4 +11,4 @@ The configuration files are written in Protobuf's textual format.
 [[General Features]]  
 [[Instance Types]]  
 [[Workers]]  
-[[Troubleshooting Remote Execution]]  
+[[Troubleshooting Bazel Remote Execution]]  
