@@ -6,8 +6,9 @@ This documentation is a comprehensive description of the architecture, features,
 
 The configuration files are written in Protobuf's textual format.
 
-[[Quick Start]]  
-[[Architecture]]  
-[[General Features]]  
-[[Instance Types]]  
-[[Workers]]  
+[[Quick Start]]
+[[Architecture]]
+[[General Features]]
+[[Instance Types]]
+[[Workers]]
+[[Troubleshooting]]
