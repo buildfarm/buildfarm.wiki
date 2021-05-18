@@ -10,4 +10,26 @@ prometheus_config: {
 
 ## Available Prometheus Metrics
 
+* **remote_invocations** - Counter for a number of invocations of the capabilities service.
+* **expired_key** - Counter for key expirations.
+* **execution_success** - Counter for a number of successful executions.
+* **pre_queue_size** - Gauge of a number of items in prequeue.
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+*
+* 
+* 
+* 
 * 
