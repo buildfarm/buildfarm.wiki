@@ -12,6 +12,9 @@ Workers and queues can be configured to behave differently based on this propert
 **description:** the maximum number of cores needed by an action. Buildfarm will enforce a max.  
 Workers and queues can be configured to behave differently based on this property.
 
+### `cores`
+**description:** the minimum & maximum number of cores needed by an action.  This sets both `min-cores` and `max-cores` accordingly.
+
 **use case:** very often you want unit tests (or all actions in general) to be constrained to a core limit via cgroups.  
 This is relevant for performance and stability of the worker as multiple tests share the same hardware as the worker.
 
