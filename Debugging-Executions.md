@@ -47,6 +47,14 @@ bazel test \
 If your action is hanging, you might not be able to get this debug information and should stick with 'debug-before-execution=true'.  
 If your action is finishing, this would be a ideal to use, as it should provide all the same information that 'debug-before-execution=true' does, with additional info about the execution.
 
+### Configuration
+If you see an error like this:  
+```
+properties are not valid for queue eligibility: [name: "debug-before-execution" value: "true"]
+```
+you will need to configure the queue's `allow_unmatched` to true so that the server can still put the action on the queue.
+Additionally you may want to configure the the worker's `DequeueMatchSettings` to also have `allow_unmatched` to true.  That will ensure the action does not fail reaching one of the worker due to the additional exec_property.
+
 ### Addressing timeouts
 TODO
 
