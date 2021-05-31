@@ -55,9 +55,6 @@ properties are not valid for queue eligibility: [name: "debug-before-execution" 
 you will need to configure the queue's `allow_unmatched` to true so that the server can still put the action on the queue.
 Additionally you may want to configure the the worker's `DequeueMatchSettings` to also have `allow_unmatched` to true.  That will ensure the action does not fail reaching one of the worker due to the additional exec_property.
 
-### Addressing timeouts
-TODO
-
 ### Finding Operations
 All buildfarm operations can be found using the following query:  
 ```
