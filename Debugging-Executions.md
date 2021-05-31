@@ -22,7 +22,7 @@ You can view this debug information by reading the failure log:
 cat source/bazel-out/k8-fastbuild/testlogs/<TARGET>/test.log   
 ```
 
-For unit tests you can streamline viewing this file via `--test_output=streamed`
+You can streamline viewing this information via `--test_output=streamed`
 ```
 bazel test \
 --test_output=streamed \
@@ -33,7 +33,19 @@ bazel test \
 ```
 
 ### Capturing debug information (after execution)  
-TODO
+
+A similar property exists that will tell the executor to run the action, and after the action finishes, return debug information.  
+```
+bazel test \
+--test_output=streamed \
+--remote_default_exec_properties='debug-after-execution=true' \
+--noremote_accept_cached \
+--nocache_test_results \
+//<TARGET>
+```
+
+If your action is hanging, you might not be able to get this debug information and should stick with 'debug-before-execution=true'.  
+If your action is finishing, this would be a ideal to use, as it should provide all the same information that 'debug-before-execution=true' does, with additional info about the execution.
 
 ### Addressing timeouts
 TODO
