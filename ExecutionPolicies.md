@@ -22,3 +22,24 @@ execution_policies: {
 ## Action Specification
 
 An execution may be requested for an Action definition which includes the platform property `execution-policy`, which will select from the available execution policies present on a worker. A worker will not execute any action for which it does not have definitions matching its requested policies, similar to other platform requirements.
+
+## Built-in Execution Policies
+Buildfarm images are packaged with custom execution wrappers to be used as policies.  
+Some of these wrappers are chosen dynamically based on the action.  
+For example, the bazel-sandbox is included with buildfarm and can be chosen with `exec_property{"linux-sandbox": "True"}`.  
+Below is a description of the execution wrappers provided:
+
+### process-wrapper
+The process wrapper also used by bazel to allow Java to reliably kill processes.  It is recommended this is used on all actions.
+
+### linux-sandbox
+The sandbox bazel uses when running actions client-side.  This provides many isolations for actions such as tmpfs and block-network.  
+It may also have performance issues.  We include it with buildfarm to ensure additional consistency between local/remote actions.
+
+### tini
+tini is a 
+
+### as-nobody
+### skip_sleep
+### skip_sleep.preload
+### delay
