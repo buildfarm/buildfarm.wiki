@@ -26,9 +26,26 @@ Counter for the number of successful executions.
 
 Gauge of a number of items in prequeue.
 
+### Dispatched Operations Breakdown
+
 **dispatched_operations_size**
 
 Gauge of the number of dispatched operations.
+
+Current traffic by build vs. test  
+**buildActionAmount**  
+**testActionAmount**  
+**unknownActionAmount**  (expect this to be zero)
+
+**dispatchedOperationsFromQueue**  
+**dispatchedOperationsTools**  
+**dispatchedOperationsMnemonics**  
+**dispatchedOperationsCommandTools**  
+**dispatchedOperationsTargets**  
+**dispatchedOperationsConfigs**  
+**dispatchedOperationsPlatformProperties**  
+**uniqueClientsAmount**  
+**requeuedOperationsAmount**  
 
 **worker_pool_size**
 
