@@ -101,7 +101,7 @@ Gauge for the number of operations executed on each worker (using a worker_name 
 
 **action_results**
 
-Summary for the number of action results.
+Counter for the number of action results.
 
 **missing_blobs**
 
