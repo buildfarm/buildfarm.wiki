@@ -13,3 +13,14 @@ Warning = Triggered when the value is greater than 85 for 30m
 **Multiple Bazel Versions Detected**  
 `count by (tool_name) (count(dispatched_operations_tools_amount{job="buildfarm-prod1", service="buildfarm-server"}) without(host_ip, instance))`  
 Warning = Triggered when the value is greater than 1 for 1m  
+
+**No available workers**  
+`avg(worker_pool_size{job="buildfarm-prod1", service="buildfarm-server"})`  
+Critical = Triggered when the value is equal to 0 for 5m  
+Warning = Triggered when the value is equal to 0 for 2m  
+
+**Stuck CPU Workers**  
+```
+(avg(delta(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}[5m])) by (host_ip) == 0) and (avg(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}) by (host_ip) > 0) and (avg(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}) by (host_ip) < 89)
+```
+Critical = Triggered when the value is greater than or equal to 0 for 30m  
