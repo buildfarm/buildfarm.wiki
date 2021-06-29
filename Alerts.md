@@ -24,3 +24,9 @@ Warning = Triggered when the value is equal to 0 for 2m
 (avg(delta(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}[5m])) by (host_ip) == 0) and (avg(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}) by (host_ip) > 0) and (avg(execution_slot_usage{job="buildfarm-prod1", service="buildfarm-cpu-worker"}) by (host_ip) < 89)
 ```
 Critical = Triggered when the value is greater than or equal to 0 for 30m  
+
+**Key Expirations - Builds May Be Slow**  
+```
+avg(increase(expired_key_total{job="buildfarm-prod1", service="buildfarm-cpu-worker"}[5m])) by (host_ip)
+```
+Warning = Triggered when the value is greater than 10000 for 1h
