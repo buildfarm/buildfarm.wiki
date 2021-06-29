@@ -31,7 +31,7 @@ avg(increase(expired_key_total{job="buildfarm-prod1", service="buildfarm-cpu-wor
 ```
 Warning = Triggered when the value is greater than 10000 for 1h
 
-**High Prequeue**
-`pre_queue_size{job="buildfarm-prod1", service="buildfarm-server"}`
-Critical = Triggered when the value is greater than 0 for 15m
-Warning = Triggered when the value is greater than 0 for 5m
+**High Prequeue**  
+`pre_queue_size{job="buildfarm-prod1", service="buildfarm-server"}`  
+Critical = Triggered when the value is greater than 0 for 15m  
+Warning = Triggered when the value is greater than 0 for 5m  
