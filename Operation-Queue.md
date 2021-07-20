@@ -91,8 +91,6 @@ redis_shard_backplane_config: {
 In addition to the queue declaration, the worker must specify from which queue tasks are obtained (otherwise the worker process will refuse to start):
 
 ```
-omit_from_cas: true
-
 dequeue_match_settings: {
   platform: {
     properties: [{name: "gpu" value: "1"}]
@@ -104,8 +102,6 @@ Note: in both of these examples we specify the CPU queue last.
 Since operation queues consist of multiple provisioned queues in which the order dictates the eligibility and placement of operations, it is recommended to have a final provision queue with no actual platform requirements. This ensures that all operations are eligible for the final queue.
 
 Note: make sure that all workers can communicate with each other before trying these examples
-
-Note: the parameter `omit_from_cas` is optional, and is specified here to ensure our gpu workers do not act as a CAS shard.
 
 ### Bazel Perspective
 
