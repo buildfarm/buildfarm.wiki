@@ -27,6 +27,8 @@ java -jar target/bfadmin.jar -Dspring.config.location=file:<PATH_TO_PROPERTIES_F
 
 ### Run Latest Docker Container
 
+Replace $HOME with the location of your application.properties file. Make sure the AWS environment variables are set on the host machine for the account where Buildfarm cluster is deployed.
+
 `
 docker run -p 8080:8080 -v $HOME:/var/lib -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN bazelbuild/buildfarm-admin:latest
 `
