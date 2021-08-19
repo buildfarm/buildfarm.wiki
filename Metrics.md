@@ -157,3 +157,11 @@ Summary for the bytes read/written to get system I/O
 **health_check**
 
 Counter showing service restarts
+
+**cas_size**
+
+Total size of the worker's CAS in bytes
+
+**cas_entry_count**
+
+The total number of entries in the worker's CAS
