@@ -116,7 +116,7 @@ Counter for the number of action results
 
 **missing_blobs**
 
-Summary for the number of missing blobs
+Histogram for the number of missing blobs
 
 **execution_slot_usage**
 
@@ -124,11 +124,11 @@ Gauge for the number of execution slots used on each worker
 
 **execution_time_ms**
 
-Summary for the execution time on a worker (in milliseconds)
+Histogram for the execution time on a worker (in milliseconds)
 
 **execution_stall_time_ms**
 
-Summary for the execution stall time on a worker (in milliseconds)
+Histogram for the execution stall time on a worker (in milliseconds)
 
 **input_fetch_slot_usage**
 
@@ -136,11 +136,11 @@ Gauge for the number of input fetch slots used on each worker
 
 **input_fetch_time_ms**
 
-Summary for the input fetch time on a worker (in milliseconds)
+Histogram for the input fetch time on a worker (in milliseconds)
 
 **input_fetch_stall_time_ms**
 
-Summary for the input fetch stall time on a worker (in milliseconds)
+Histogram for the input fetch stall time on a worker (in milliseconds)
 
 **queued_time_ms**
 
@@ -160,7 +160,7 @@ Counter for the number of operations being polled
 
 **io_bytes**
 
-Summary for the bytes read/written to get system I/O
+Histogram for the bytes read/written to get system I/O
 
 **health_check**
 
